@@ -286,12 +286,11 @@ let items=[],log=[],readings={},cur="list",page=1,selDate="",shown=[];
 
 const nz=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
 /* ---- アーティストの読みがな（あいうえお順） ---- */
-const READ_DICT=new Map("DECO*27=でこ|林原めぐみ=はやしばらめぐみ|奥井雅美=おくいまさみ|藍井エイル=あおいえいる|YOASOBI=よあそび|Ado=あど|Mrs. GREEN APPLE=みせすぐりーんあっぷる|UNISON SQUARE GARDEN=ゆにぞんすくえあがーでん|Guiano=ぎあの|てにをは=てにをは|メロキュア=めろきゅあ|μ's=みゅーず|柊マグネタイト=ひいらぎまぐねたいと|Dixie Flatline=でぃくしーふらっとらいん|サカナクション=さかなくしょん|imase=いませ|ヨルシカ=よるしか|相対性理論=あいたいせいりろん|あいみょん=あいみょん|柊つかさ=ひいらぎつかさ|福原香織=ふくはらかおり|ずっと真夜中でいいのに。=ずっとまよなかでいいのに|シェリル・ノーム=しぇりるのーむ|May'n=めいん|椎名林檎=しいなりんご|逢坂大河=あいさかたいが|櫛枝実乃梨=くしえだみのり|川嶋亜美=かわしまあみ|ラブリーサマーちゃん=らぶりーさまーちゃん|宇多田ヒカル=うただひかる|東京事変=とうきょうじへん|YEN TOWN BAND=いえんたうんばんど|BUMP OF CHICKEN=ばんぷおぶちきん|ピノキオピー=ぴのきおぴー|セブンスシスターズ=せぶんすしすたーず|ツミキ=つみき|ClariS=くらりす|supercell=すーぱーせる|Reol=れお|*Luna=るな|ピコン=ぴこん|RADWIMPS=らっどうぃんぷす|奥華子=おくはなこ|米津玄師=よねづけんし|コレサワ=これさわ|みきとP=みきとぴー|Buono!=ぶおーの|mona=もな|vaundy=ばうんでぃ|TOOBOE=とおぼえ|HANA=はな|小倉唯=おぐらゆい|水樹奈々=みずきなな|LISA=りさ|EGOIST=えごいすと|陰陽座=おんみょうざ|桜高軽音部=さくらがおかけいおんぶ|放課後ティータイム=ほうかごてぃーたいむ|平沢唯=ひらさわゆい|ナナヲアカリ=ななをあかり|ryo=りょう|かいりきベア=かいりきべあ|宝鐘マリン=ほうしょうまりん|Aimer=えめ|ワルキューレ=わるきゅーれ|坂本真綾=さかもとまあや|AiScReam=あいすくりーむ|やくしまるえつこメトロオーケストラ=やくしまるえつこめとろおーけすとら|R Sound Design=あーるさうんどでざいん|オーイシマサヨシ=おーいしまさよし|スキマスイッチ=すきますいっち|星街すいせい=ほしまちすいせい|緑黄色社会=りょくおうしょくしゃかい|AKB48=えーけーびーふぉーてぃえいと|aiko=あいこ|After the Rain=あふたーざれいん|CHICO with HoneyWorks=ちこ|いよわ=いよわ|YUKI=ゆき|中川翔子=なかがわしょうこ|ねこぼーろ=ねこぼーろ|AKINO=あきの|絢香=あやか|つじあやの=つじあやの|Ayase=あやせ|なとり=なとり|ASIAN KUNG-FU GENERATION=あじあんかんふーじぇねれーしょん|Neru=ねる|YUI=ゆい|鈴木瑛美子=すずきえみこ|わか=わか|涼宮ハルヒ=すずみやはるひ|泉こなた=いずみこなた|高良みゆき=たからみゆき".split("|").map(s=>{const i=s.lastIndexOf("=");return[nz(s.slice(0,i)),s.slice(i+1)]}));
 const KANJI=/[\u4e00-\u9fff々]/;
 const toHira=s=>String(s).normalize("NFKC").replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 function yomi(name){
   const n=String(name||"").trim();if(!n)return"";
-  const get=s=>s&&(readings[s]||READ_DICT.get(nz(s)));
+  const get=s=>s&&(readings[s]||readings[String(s).trim()]);   // 漢字の名前は、data.json の読みがなだけを使う
   let r=get(n);
   if(!r){const seg=n.split(/\s*(?:[&＆×、,(（]|\bwith\b|\bstarring\b|\bfeat\.?|\bfrom\b|\bfor\b)\s*/i)[0].trim();if(seg!==n)r=get(seg)}
   if(!r){const seg=n.split(/[・]/)[0].trim();if(seg!==n)r=get(seg)}
