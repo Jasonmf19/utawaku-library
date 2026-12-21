@@ -298,11 +298,12 @@ function yomi(name){
   return KANJI.test(n)?"":toHira(nz(n));
 }
 const jaColl=new Intl.Collator("ja",{numeric:true});
-function artistKey(a){                 // 先頭の文字で、3つのグループに分ける
+function artistKey(a){                 // 先頭の文字で、4つのグループに分ける
   const n0=nz(String(a).replace(/^[^A-Za-z0-9\u0370-\u03ff\u3040-\u30ff\u4e00-\u9fff々Ａ-Ｚａ-ｚ０-９]+/,"")||a),c=n0.charAt(0);
   if(/[a-z0-9\u0370-\u03ff]/.test(c))return{g:0,y:n0};                                  // 1) アルファベット・数字
-  if(/[\u3040-\u30ff]/.test(c))return{g:1,y:yomi(a)||toHira(n0)};                       // 2) ひらがな・カタカナ（読みの順）
-  return{g:2,y:yomi(a)||"\uffff"+n0};                                                    // 3) 漢字（よみがなの順。読み不明は最後）
+  if(/[\u3040-\u309f]/.test(c))return{g:1,y:yomi(a)||toHira(n0)};                       // 2) ひらがな（読みの順）
+  if(/[\u30a0-\u30ff]/.test(c))return{g:2,y:yomi(a)||toHira(n0)};                       // 3) カタカナ（読みの順）
+  return{g:3,y:yomi(a)||"\uffff"+n0};                                                    // 4) 漢字（よみがなの順。読み不明は最後）
 }
 const sortArtists=arr=>[...arr].sort((a,b)=>{const x=artistKey(a),y=artistKey(b);return x.g-y.g||jaColl.compare(x.y,y.y)||jaColl.compare(a,b)});
 
