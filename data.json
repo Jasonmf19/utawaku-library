@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-20T10:08:33+09:00",
+ "songs": [
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 580,
+   "song": "ヒバナ",
+   "artist": "DECO*27"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 1045,
+   "song": "Get along",
+   "artist": "林原めぐみ・奥井雅美"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 1379,
+   "song": "シリウス",
+   "artist": "藍井エイル"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 1707,
+   "song": "夜に駆ける",
+   "artist": "YOASOBI"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 2519,
+   "song": "唱",
+   "artist": "Ado"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 2788,
+   "song": "うっせぇわ",
+   "artist": "Ado"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 3350,
+   "song": "ケセラセラ",
+   "artist": "Mrs. GREEN APPLE"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 3868,
+   "song": "シュガーソングとビターステップ",
+   "artist": "UNISON SQUARE GARDEN"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 4196,
+   "song": "オリオンをなぞる",
+   "artist": "UNISON SQUARE GARDEN"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 5077,
+   "song": "死んでしまったのだろうか",
+   "artist": "Guiano"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 5397,
+   "song": "ヴィラン",
+   "artist": "てにをは"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 5830,
+   "song": "Agape",
+   "artist": "メロキュア"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 6158,
+   "song": "Wonderful Rush",
+   "artist": "μ's"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 6658,
+   "song": "マーシャル・マキシマイザー",
+   "artist": "柊マグネタイト"
+  },
+  {
+   "videoId": "SeQu3gn16ls",
+   "timestamp": 6890,
+   "song": "Just Be Friends",
+   "artist": "Dixie Flatline"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "ビビデバ",
+   "artist": "星街すいせい",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "ヴィラン",
+   "artist": "てにをは",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "夜もすがら君想ふ",
+   "artist": "TOKOTOKO(西沢さんP)",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "ボルテッカー",
+   "artist": "DECO*27",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "ベノム",
+   "artist": "かいりきベア",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "シャリューゲ",
+   "artist": "*Luna",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "きゅうくらりん",
+   "artist": "いよわ",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "Just Be Friends",
+   "artist": "Dixie Flatline",
+   "date": "2024-05-18"
+  },
+  {
+   "videoId": null,
+   "timestamp": null,
+   "song": "COSMIC TIMER",
+   "artist": "MONICO",
+   "date": "2024-05-18"
+  }
+ ],
+ "videos": [
+  {
+   "id": "SeQu3gn16ls",
+   "title": "100回後に歌が上手くなる配信【1回目】",
+   "date": "2026-05-02"
+  }
+ ],
+ "updates": [
+  {
+   "at": "2026-12-20T10:06:40+09:00",
+   "text": "歌枠1回分（15曲）を登録",
+   "items": [
+    {
+     "videoId": "SeQu3gn16ls",
+     "date": "2026-05-02",
+     "title": "100回後に歌が上手くなる配信【1回目】",
+     "note": "15曲"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-20T10:08:33+09:00",
+   "text": "歌枠を追加",
+   "items": [
+    {
+     "date": "2024-05-18",
+     "note": "9曲"
+    }
+   ]
+  }
+ ],
+ "artistReadings": {
+  "TOKOTOKO(西沢さんP)": "とことこにしざわさんぴー"
+ }
+}
