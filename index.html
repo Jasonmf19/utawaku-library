@@ -629,7 +629,7 @@ function xLen(t){                                                      // Xの�
 function postText(r,rs,title){                                          // ポストには、いちばん新しい歌枠の動画を、1件だけ入れる（動画のサムネイルが、確実に出るように）
   const head=`🩵🪽${title}🪽🩵\n${r.song}${r.artist?" / "+r.artist:""}`;
   const x=rs[0];
-  const text=x?`${head}\n${x.date?x.date+"の歌枠":"日付不明の歌枠"}\n↓動画はこちら↓\n${link(x.vid,x.t)}`:head;
+  const text=x?`${head}\n${x.date?"MONICOさんの"+x.date+"の歌枠より":"MONICOさんの日付不明の歌枠より"}\n↓動画はこちら↓\n${link(x.vid,x.t)}`:head;
   return {text,used:x?1:0,cut:rs.length>1};
 }
 function xButton(px){                                                   // 「Xでポストする」ボタン。文字数に収まらないときは、一言添える
