@@ -629,18 +629,22 @@ function xLen(t){                                                      // Xの�
 function postText(r,rs,title){                                          // 歌枠が複数あるときは、新しい順に並べる。Xの上限（280）に収まる分まで
   const head=`🩵🪽${title}🪽🩵\n${r.song}${r.artist?" / "+r.artist:""}`;
   const parts=rs.map(x=>`${x.date?x.date+"の歌枠":"日付不明の歌枠"}\n↓動画はこちら↓\n${link(x.vid,x.t)}`);
+  const FOOT="\n\n🩵MONICO歌枠企画\nhttps://jasonmf19.github.io/utawaku-kikaku/\n\n🩵MONICO歌枠ライブラリ\nhttps://jasonmf19.github.io/utawaku-library/";                          // 最後に、2つのサイトの紹介とURLを、必ず入れる
+  const MAX=2;                                                          // 入れる歌枠は、新しい順に、最大2件まで
   let used=0,text=head;
   for(const part of parts){
+    if(used>=MAX)break;
     const next=text+(used?"\n\n":"\n")+part;
-    if(used>0&&xLen(next)>280)break;
+    if(used>0&&xLen(next+FOOT)>280)break;
     text=next;used++;
   }
+  text+=FOOT;
   return {text,used,cut:used<parts.length};
 }
 function xButton(px){                                                   // 「Xでポストする」ボタン。文字数に収まらないときは、一言添える
   return `<a class="xbtn" href="https://x.com/intent/post?text=${encodeURIComponent(px.text)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Xでポストする</a>`;
 }
-function xCutHint(px){return px.cut?`<div class="hint" style="margin-top:8px">歌枠が多く、Xの文字数に収まらないため、新しい順に${px.used}件までを入れています。</div>`:""}
+function xCutHint(px){return px.cut?`<div class="hint" style="margin-top:8px">歌枠が多いため、ポストには、新しい順に${px.used}件までを入れています。</div>`:""}
 function todayHead(date){
   const wd="日月火水木金土"[new Date(date+"T00:00:00Z").getUTCDay()];
   return `<div class="tdate">${date.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,mo,d)=>`${y}年${+mo}月${+d}日`)}（${wd}）の一曲</div>`;
