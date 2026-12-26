@@ -626,10 +626,13 @@ function xLen(t){                                                      // Xの�
   }
   return n;
 }
+const at=t=>{const n=Math.floor(Number(t));if(!(n>0))return "";
+  const h=Math.floor(n/3600),m=Math.floor(n%3600/60),p=v=>String(v).padStart(2,"0");
+  return "（"+(h?h+":"+p(m):m)+":"+p(n%60)+"〜）";};
 function postText(r,rs,title){                                          // ポストには、いちばん新しい歌枠の動画を、1件だけ入れる（動画のサムネイルが、確実に出るように）
   const head=`🩵🪽${title}🪽🩵\n${r.song}${r.artist?" / "+r.artist:""}`;
   const x=rs[0];
-  const text=x?`${head}\n${x.date?"MONICOさんの"+x.date+"の歌枠より":"MONICOさんの日付不明の歌枠より"}\n↓動画はこちら↓\n${link(x.vid,x.t)}`:head;
+  const text=x?`${head}\n${`MONICOさんの${x.date?x.date+"の":"日付不明の"}歌枠${at(x.t)}より`}\n↓動画はこちら↓\n${link(x.vid,x.t)}`:head;
   return {text,used:x?1:0,cut:rs.length>1};
 }
 function xButton(px){                                                   // 「Xでポストする」ボタン。文字数に収まらないときは、一言添える
